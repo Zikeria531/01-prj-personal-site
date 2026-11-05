@@ -1,59 +1,154 @@
-/* This sets the basic style for the whole page. */
+/* These styles give the page a bright, playful look. */
 body {
 	margin: 0;
 	font-family: Arial, sans-serif;
 	line-height: 1.6;
-	color: #243447;
-	background-color: #FFDBED;
+	color: #29243d;
+	background-color: #f7f4ff;
 }
 
-/* The header is the first part visitors see. */
+/* The colorful hero introduces the site and its navigation. */
 header {
-	padding: 50px 20px;
+	padding: 55px 20px 35px;
 	text-align: center;
 	color: white;
-	background-color: #8E93CB;
+	background: linear-gradient(135deg, #6554c0, #9a65c7);
+}
+
+.eyebrow,
+.project-label {
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+
+.eyebrow {
+	margin: 0 0 8px;
+	color: #ffe18a;
 }
 
 h1 {
 	margin: 0;
-	font-size: 42px;
+	font-size: 48px;
 }
 
-header p {
-	margin: 10px 0 25px;
-	font-size: 18px;
+.hero-intro {
+	margin: 8px 0 20px;
+	font-size: 19px;
+}
+
+.hero-link {
+	display: inline-block;
+	padding: 10px 18px;
+	color: #29243d;
+	font-weight: bold;
+	text-decoration: none;
+	background-color: #ffe18a;
+	border-radius: 24px;
+	transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-link:hover {
+	transform: translateY(-3px);
+	background-color: white;
 }
 
 /* These links help visitors move between the sections. */
+nav {
+	margin-top: 28px;
+}
+
 nav a {
 	display: inline-block;
-	margin: 5px 10px;
+	margin: 5px 4px;
+	padding: 7px 12px;
 	color: white;
 	text-decoration: none;
 	font-weight: bold;
+	border-radius: 18px;
+	transition: color 0.2s, background-color 0.2s;
 }
 
 nav a:hover {
-	color: #4C1413;
+	color: #29243d;
+	background-color: #ffe18a;
 }
 
-/* Each section has a readable width and comfortable spacing. */
+/* Each section is displayed like a card against the soft background. */
 section {
-	max-width: 800px;
-	margin: 25px auto;
+	box-sizing: border-box;
+	max-width: 900px;
+	margin: 28px auto;
 	padding: 30px;
 	background-color: white;
-	border-left: 5px solid #4C1413;
-	border-radius: 10px;
+	border-top: 5px solid #ff8b8b;
+	border-radius: 16px;
+	box-shadow: 0 8px 24px rgba(58, 42, 100, 0.08);
 }
 
 h2 {
-	margin-top: 0;
-	color: #4C1413;
+	margin: 0 0 8px;
+	color: #5948b3;
+	font-size: 28px;
 }
 
-/* The skills sit next to each other when there is enough room. */
+.section-intro {
+	margin-top: 0;
+	color: #625e70;
+}
+
+/* Project cards sit side by side when there is enough room. */
+.project-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	margin-top: 20px;
+}
+
+.project-card {
+	box-sizing: border-box;
+	flex: 1 1 280px;
+	padding: 22px;
+	background-color: #fff8f1;
+	border: 1px solid #f1e4dc;
+	border-radius: 14px;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 12px 24px rgba(58, 42, 100, 0.14);
+}
+
+.project-label {
+	margin: 0 0 8px;
+	color: #b35d78;
+}
+
+.project-card h3 {
+	margin: 0 0 8px;
+	color: #342d58;
+	font-size: 21px;
+}
+
+.project-card p:not(.project-label) {
+	color: #625e70;
+}
+
+.project-link {
+	display: inline-block;
+	margin-top: 4px;
+	color: #5948b3;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.project-link:hover {
+	color: #c24d70;
+	text-decoration: underline;
+}
+
+/* The skill and interest lists wrap onto new lines on small screens. */
 ul {
 	display: flex;
 	flex-wrap: wrap;
@@ -65,8 +160,14 @@ ul {
 li {
 	padding: 8px 14px;
 	color: white;
-	background-color: #F8769C;
-	border-radius: 4px;
+	background-color: #e87991;
+	border-radius: 20px;
+	transition: transform 0.2s, background-color 0.2s;
+}
+
+li:hover {
+	transform: translateY(-3px);
+	background-color: #6554c0;
 }
 
 /* Each skill has its own icon above its name. */
@@ -116,17 +217,33 @@ footer {
 	padding: 20px;
 	text-align: center;
 	color: white;
-	background-color: #243447;
+	background-color: #342d58;
 }
 
-/* On small screens, reduce the heading size and section padding. */
+a:focus-visible {
+	outline: 3px solid #f5a623;
+	outline-offset: 3px;
+}
+
+/* Keep the page comfortable to read on phones. */
 @media (max-width: 600px) {
+	header {
+		padding: 40px 15px 28px;
+	}
+
 	h1 {
-		font-size: 32px;
+		font-size: 36px;
 	}
 
 	section {
-		margin: 15px 10px;
+		margin: 16px 10px;
 		padding: 22px;
+	}
+}
+
+/* Respect visitors who prefer less movement. */
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition-duration: 0.01ms !important;
 	}
 }
